@@ -13,3 +13,13 @@ class UserResponseSchema(BaseModel):
     id: int
     username: str
     email: str
+
+class UserUpdateSchema(BaseModel):
+    username: str | None = None
+    email: str | None = None
+    password: str | None = None
+class UserPartialUpdateSchema(BaseModel):
+    username: str | None = None
+    email: str | None = None
+    password: str | None = None 
+    
