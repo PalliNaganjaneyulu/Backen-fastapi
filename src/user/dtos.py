@@ -22,4 +22,7 @@ class UserPartialUpdateSchema(BaseModel):
     username: str | None = None
     email: str | None = None
     password: str | None = None 
-    
+
+class LoginSchema(BaseModel):
+    username: str
+    password: str
