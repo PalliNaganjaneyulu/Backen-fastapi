@@ -9,15 +9,15 @@ user_router = APIRouter(prefix="/users", tags=["Users"])
 
 @user_router.post("/create-user", response_model=UserResponseSchema, status_code=status.HTTP_201_CREATED)
 # @user_router.post("/create-user", status_code=status.HTTP_201_CREATED)
-def create_user_endpoint( user: UserSchema, db: Session = Depends(get_db)):
-    return controller.create_user(user, db)
+async def create_user_endpoint( user: UserSchema, db: Session = Depends(get_db)):
+    return await controller.create_user(user, db)
 
 @user_router.get("/get-all-users", response_model=list[UserResponseSchema], status_code=status.HTTP_200_OK )
-def get_all_users_endpoint(db: Session = Depends(get_db), userauth: UserModel = Depends(is_authenticated)):
+def get_all_users_endpoint(db: Session = Depends(get_db)):
     return controller.get_all_users(db)    
 
 @user_router.delete("/delete-user/{user_id}", status_code=status.HTTP_200_OK)
-def delete_user_endpoint(user_id:int, db: Session = Depends(get_db), userauth: UserModel = Depends(is_authenticated)):
+def delete_user_endpoint(user_id:int, db: Session = Depends(get_db)):
     return controller.delete_user(user_id, db)
 
 @user_router.get("/get-user/{user_id}", response_model=UserResponseSchema, status_code=status.HTTP_200_OK)

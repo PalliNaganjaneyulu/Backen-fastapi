@@ -7,6 +7,7 @@ from src.utils.settings import settings
 from datetime import datetime, timedelta
 import jwt
 from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
+from src.utils.mail import send_email
 
 
 
@@ -19,7 +20,7 @@ def verify_password(plain_password, hashed_password):
     return password_hasher.verify(plain_password, hashed_password)
 
 
-def create_user(user: UserSchema, db: Session,):
+async def create_user(user: UserSchema, db: Session,):
     is_user = db.query(UserModel).filter((UserModel.username == user.username) | (UserModel.email == user.email)).first()
     if is_user:
         raise HTTPException(status_code=400, detail="Username or email already exists") 
@@ -32,6 +33,10 @@ def create_user(user: UserSchema, db: Session,):
     db.add(db_user)
     db.commit()
     db.refresh(db_user)
+
+    # send email registraion 
+    res =await send_email([user.email])
+    print("res...",res)
     return db_user
 
 def get_all_users(db: Session):
