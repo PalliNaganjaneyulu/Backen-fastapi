@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, DateTime
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey
 from src.utils.db import Base
 
 class TaskModel(Base):
@@ -10,5 +10,7 @@ class TaskModel(Base):
     completed = Column(Boolean, default=False)
     created_at = Column(DateTime)
     updated_at = Column(DateTime)
+
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
 
 

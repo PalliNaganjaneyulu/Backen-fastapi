@@ -13,6 +13,7 @@ class UserResponseSchema(BaseModel):
     id: int
     username: str
     email: str
+    user_id: int | None = 0
 
 class UserUpdateSchema(BaseModel):
     username: str | None = None

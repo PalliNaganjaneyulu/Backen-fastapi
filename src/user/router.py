@@ -9,7 +9,7 @@ user_router = APIRouter(prefix="/users", tags=["Users"])
 
 @user_router.post("/create-user", response_model=UserResponseSchema, status_code=status.HTTP_201_CREATED)
 # @user_router.post("/create-user", status_code=status.HTTP_201_CREATED)
-def create_user_endpoint( user: UserSchema, db: Session = Depends(get_db), userauth: UserModel = Depends(is_authenticated)):
+def create_user_endpoint( user: UserSchema, db: Session = Depends(get_db)):
     return controller.create_user(user, db)
 
 @user_router.get("/get-all-users", response_model=list[UserResponseSchema], status_code=status.HTTP_200_OK )
