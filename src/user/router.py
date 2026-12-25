@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, status, Depends, Request
+from fastapi import APIRouter, HTTPException, status, Depends, Request, BackgroundTasks
 from sqlalchemy.orm import Session  
 from src.user import controller 
 from src.user.dtos import UserResponseSchema, UserSchema, UserPartialUpdateSchema, LoginSchema
@@ -9,8 +9,8 @@ user_router = APIRouter(prefix="/users", tags=["Users"])
 
 @user_router.post("/create-user", response_model=UserResponseSchema, status_code=status.HTTP_201_CREATED)
 # @user_router.post("/create-user", status_code=status.HTTP_201_CREATED)
-async def create_user_endpoint( user: UserSchema, db: Session = Depends(get_db)):
-    return await controller.create_user(user, db)
+async def create_user_endpoint( user: UserSchema, bg_task:BackgroundTasks, db: Session = Depends(get_db)):
+    return await controller.create_user(user, db, bg_task)
 
 @user_router.get("/get-all-users", response_model=list[UserResponseSchema], status_code=status.HTTP_200_OK )
 def get_all_users_endpoint(db: Session = Depends(get_db)):

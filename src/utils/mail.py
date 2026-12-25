@@ -67,4 +67,4 @@ async def send_email(emails: List[str]):
     fm = FastMail(conf)
     await fm.send_message(message)
     # return JSONResponse(status_code=200, content={"message": "email has been sent"})
-    return {"message": "email has been sent"}
+    print({"message": "email has been sent"})

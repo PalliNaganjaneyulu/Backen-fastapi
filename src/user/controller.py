@@ -1,4 +1,4 @@
-from fastapi import HTTPException, status, Request
+from fastapi import HTTPException, status, Request, BackgroundTasks
 from sqlalchemy.orm import Session  
 from src.user.model import UserModel
 from src.user.dtos import UserSchema, UserResponseSchema, UserPartialUpdateSchema
@@ -20,7 +20,7 @@ def verify_password(plain_password, hashed_password):
     return password_hasher.verify(plain_password, hashed_password)
 
 
-async def create_user(user: UserSchema, db: Session,):
+async def create_user(user: UserSchema, db: Session, bg_task: BackgroundTasks):
     is_user = db.query(UserModel).filter((UserModel.username == user.username) | (UserModel.email == user.email)).first()
     if is_user:
         raise HTTPException(status_code=400, detail="Username or email already exists") 
@@ -35,8 +35,9 @@ async def create_user(user: UserSchema, db: Session,):
     db.refresh(db_user)
 
     # send email registraion 
-    res =await send_email([user.email])
-    print("res...",res)
+    # res =await send_email([user.email])
+    # print("res...",res)
+    bg_task.add_task(send_email, [user.email])
     return db_user
 
 def get_all_users(db: Session):
