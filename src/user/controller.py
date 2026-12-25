@@ -95,7 +95,7 @@ def login_user(user: LoginSchema, db: Session):
     if not verify_password(user.password, userdata.password):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials You entered Wrong password")
 
-    exp_time = datetime.utcnow() + timedelta(seconds=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+    exp_time = datetime.utcnow() + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
 
     print(exp_time)
 
